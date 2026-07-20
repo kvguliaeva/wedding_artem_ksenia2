@@ -1,0 +1,486 @@
+:root {
+  --paper: #efede4;
+  --paper-rgb: 239, 237, 228;
+  --ink: #4f5f78;
+  --accent: #9f2123;
+  --accent-soft: #c77a7c;
+  --line: rgba(79, 95, 120, .18);
+  --shadow: 0 24px 70px rgba(44, 45, 40, .16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #dedbd0;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: #dedbd0;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+.invite {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow: visible;
+  background:
+    linear-gradient(rgba(var(--paper-rgb), .86), rgba(var(--paper-rgb), .86)),
+    url("assets/paper-texture.jpg") center top / 100% auto repeat-y,
+    var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  position: relative;
+  min-height: clamp(560px, 169vw, 720px);
+  overflow: visible;
+  background: #273328;
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 50%;
+  display: block;
+  clip-path: inset(0);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(9, 18, 13, .16), rgba(9, 18, 13, .03) 46%, rgba(9, 18, 13, .1));
+  pointer-events: none;
+}
+
+.hero__names {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: 18px;
+  right: 18px;
+  color: #fff;
+  line-height: .88;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .26);
+}
+
+.hero__names span {
+  display: inline-block;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.hero__names i {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+  font-size: 48px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.hero__names em {
+  display: block;
+  margin: 8px 0 0 150px;
+  font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+  font-size: 58px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.torn-edge {
+  display: none;
+}
+
+.hero__flowers {
+  position: absolute;
+  z-index: 4;
+  right: -82px;
+  bottom: -92px;
+  width: 292px;
+  height: 365px;
+  background: url("assets/orange-flowers.png") center / contain no-repeat;
+  filter: drop-shadow(0 8px 10px rgba(35, 38, 30, .16));
+}
+
+.section {
+  padding: 22px clamp(30px, 10.8vw, 42px) 34px;
+  text-align: center;
+}
+
+.intro {
+  position: relative;
+  z-index: 3;
+  margin-top: -96px;
+  padding-top: 150px;
+  background: none;
+}
+
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(var(--paper-rgb), .86), rgba(var(--paper-rgb), .86)),
+    url("assets/paper-texture.jpg") center top / 100% auto repeat-y,
+    var(--paper);
+  clip-path: polygon(0 46px, 9% 62px, 20% 72px, 34% 64px, 50% 60px, 66% 68px, 82% 60px, 100% 30px, 100% 100%, 0 100%);
+}
+
+.intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.intro h1 {
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  margin-inline: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.intro p {
+  width: min(100%, 270px);
+  max-width: 270px;
+  margin-inline: auto;
+}
+
+.calendar-section {
+  padding-bottom: 12px;
+}
+
+.event-section,
+.restaurant-section,
+.wishes-section {
+  padding-top: 8px;
+}
+
+.section p {
+  margin: 0 auto 14px;
+  font-size: 16px;
+  line-height: 1.32;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+  font-weight: 400;
+  line-height: 1;
+}
+
+h1,
+h2 {
+  font-size: clamp(36px, 10.8vw, 42px);
+}
+
+h3 {
+  margin-top: 22px;
+  font-size: 34px;
+}
+
+.month {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 4.6vw, 18px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(6px, 2vw, 8px);
+  max-width: 324px;
+  margin: 0 auto;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+}
+
+.calendar span,
+.calendar b,
+.calendar em {
+  display: grid;
+  min-height: 22px;
+  place-items: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.calendar span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.date-row strong {
+  color: #fff;
+  background: url("assets/red-heart.png") center / contain no-repeat;
+}
+
+.calendar em {
+  color: #fff;
+  background: url("assets/red-heart-calendar.png") center / 30px 30px no-repeat;
+  border-radius: 0;
+  font-size: 12px;
+  line-height: 1;
+  transform: translateY(1px);
+}
+
+.calendar-carriage {
+  display: block;
+  width: 132px;
+  margin: 16px auto 0;
+  filter: sepia(.2) saturate(1.1) brightness(.9);
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 58px 1fr;
+  align-items: center;
+  gap: 20px;
+  max-width: 230px;
+  margin: 4px auto 12px;
+}
+
+.date-row span {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.date-row strong {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.time {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 8px !important;
+  font-size: 19px !important;
+  font-weight: 700;
+}
+
+.time::before,
+.time::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 1px;
+  background: var(--line);
+}
+
+.time::before {
+  right: calc(100% + 12px);
+}
+
+.time::after {
+  left: calc(100% + 12px);
+}
+
+.route-button {
+  display: inline-block;
+  margin: 8px auto 0;
+  padding: 8px 20px 9px;
+  color: var(--ink);
+  border: 1px solid rgba(79, 95, 120, .42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.banquet-section {
+  padding-top: 12px;
+}
+
+.timeline {
+  max-width: 250px;
+  margin: 18px auto 0;
+  text-align: left;
+}
+
+.timeline article {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  align-items: start;
+  min-height: 90px;
+}
+
+.timeline-dot {
+  display: block;
+  width: 76px;
+  height: 76px;
+  transform: translateY(-8px);
+}
+
+.timeline-dot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: sepia(.34) saturate(1.15) brightness(.88);
+}
+
+.timeline time {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.timeline p {
+  margin: 0;
+}
+
+.venue-title {
+  color: var(--ink);
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+
+.venue-address {
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+.venue-sketch {
+  display: block;
+  width: 88%;
+  margin: -8px auto 8px;
+}
+
+.restaurant-section .route-button {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.restaurant-section h3 {
+  margin-top: 18px;
+}
+
+.photo-band img,
+.final-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-band img {
+  filter: grayscale(1) contrast(.92) brightness(1.12);
+}
+
+.form-section {
+  padding-inline: 28px;
+}
+
+.form-frame {
+  width: 100%;
+  margin: 18px 0 22px;
+  overflow: hidden;
+}
+
+.form-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 560px;
+  border: 0;
+}
+
+.final-names {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.final-names span {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.final-names i {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-style: normal;
+}
+
+.final-names em {
+  font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.final-photo {
+  background: var(--paper);
+}
+
+@media (min-width: 900px) {
+  .invite {
+    width: min(100%, 390px);
+    margin-block: 26px;
+    background:
+      linear-gradient(rgba(var(--paper-rgb), .86), rgba(var(--paper-rgb), .86)),
+      url("assets/paper-texture.jpg") center top / 390px auto repeat-y,
+      var(--paper);
+  }
+}
+
+@media (max-width: 899px) {
+  html,
+  body {
+    background: var(--paper);
+  }
+
+  .invite {
+    width: 100vw;
+    max-width: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .section {
+    padding-inline: 30px;
+  }
+
+  .intro p {
+    width: min(100%, 240px);
+    max-width: 240px;
+  }
+}
